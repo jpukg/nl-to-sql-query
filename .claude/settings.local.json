@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(yarn install:*)",
-      "Bash(yarn ts-node:*)"
+      "Bash(yarn ts-node:*)",
+      "Bash(yarn add:*)",
+      "Bash(yarn query:*)"
     ],
     "deny": [],
     "ask": []
