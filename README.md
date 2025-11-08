@@ -15,36 +15,42 @@ A TypeScript-based system that converts natural language questions into SQL quer
 
 ## Prerequisites
 
-- Node.js (v18 or higher)
-- PostgreSQL database
-- Anthropic API key (for Claude AI)
+- Docker and Docker Compose (recommended)
+- OR Node.js (v18 or higher) + PostgreSQL database
+- AI Provider API key (Sarvam, Anthropic Claude, or Ollama)
 
-## Installation
+## Quick Start with Docker (Recommended)
 
 1. Clone or download this repository
 
-2. Install dependencies:
+2. Copy and configure environment variables:
 ```bash
-npm install
+cp .env.example .env
+# Edit .env and add your API keys
 ```
 
-3. Create a `.env` file with your configuration:
+3. Start with Docker:
+```bash
+docker-compose up --build
+```
+
+The application will be available at `http://localhost:3000` with PostgreSQL automatically configured and pre-loaded with stock market data.
+
+For detailed Docker instructions, see [docs/DOCKER.md](docs/DOCKER.md)
+
+## Manual Installation
+
+1. Install dependencies:
+```bash
+yarn install
+```
+
+2. Create a `.env` file with your configuration:
 ```bash
 cp .env.example .env
 ```
 
-4. Edit `.env` with your credentials:
-```env
-# Anthropic Claude API Key
-ANTHROPIC_API_KEY=your_api_key_here
-
-# PostgreSQL Database Connection
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=your_database_name
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
-```
+3. Edit `.env` with your credentials - see `.env.example` for all available options
 
 ## Usage
 
@@ -174,7 +180,18 @@ test-ai/
 │   ├── cli.ts                   # Command-line interface
 │   ├── server.ts                # REST API server
 │   └── index.ts                 # Main module exports
+├── data/
+│   └── symbols_fundamentals.json # Stock market data
+├── docs/
+│   ├── DOCKER.md                # Docker setup guide
+│   └── USAGE_GUIDE.md           # Detailed usage instructions
+├── docker-entrypoint-initdb.d/  # PostgreSQL initialization scripts
+│   ├── 01-init-symbols-fundamentals.sql
+│   └── 03-load-json.sh
+├── .dockerignore                # Docker ignore patterns
 ├── .env.example                 # Environment variables template
+├── docker-compose.yml           # Docker orchestration
+├── Dockerfile                   # Docker image definition
 ├── package.json
 ├── tsconfig.json
 └── README.md
